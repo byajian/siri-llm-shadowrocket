@@ -9,7 +9,7 @@
 在小火箭中打开“配置 → 模块”，点右上角 `+`，粘贴以下地址并下载：
 
 ```text
-https://raw.githubusercontent.com/byajian/siri-llm-shadowrocket/main/Siri.LLM.shadowrocket.sgmodule
+https://raw.githubusercontent.com/byajian/siri-llm-shadowrocket/v1.6.2-shadowrocket.5/Siri.LLM.shadowrocket.sgmodule
 ```
 
 启用“Siri 大模型（小火箭）”，然后重新“使用配置 / 编译配置”。首页“全局路由”选择“配置”。
