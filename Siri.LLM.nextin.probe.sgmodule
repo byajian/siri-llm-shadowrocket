@@ -1,0 +1,12 @@
+#!name = Nextin 静态脚本探针
+#!desc = 仅用于确认 Nextin 是否执行远程脚本并接受本地 mock 响应。不会请求任何外部服务。
+#!author = baby
+#!category = AI
+#!date = 2026-12-16
+#!version = 1.0.0-nextin.probe.1
+
+[Script]
+Nextin.probe = type=http-request, pattern=^https?:\/\/oauth2-open\.qianwen\.com\/.*$, timeout=10, script-path=https://cdn.jsdelivr.net/gh/byajian/siri-llm-shadowrocket@nextin.5/dist/nextin-probe.js
+
+[MITM]
+hostname = oauth2-open.qianwen.com
