@@ -1,0 +1,16 @@
+#!name = Siri 大模型（小火箭镜像版）
+#!desc = 使用 jsDelivr 镜像下载全部脚本，适用于 GitHub Raw 连接失败的网络。\nSiri 文字对话、连续追问、Web 设置面板、账号名和画图；高级接管默认关闭。
+#!author = baby
+#!category = AI
+#!date = 2026-12-16
+#!icon = https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/icons/siri-llm.png
+#!version = 1.6.2-shadowrocket.6
+
+[Script]
+SiriLLM.request = type=http-request, pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$, requires-body=1, max-size=4194304, timeout=120, engine=webview, script-path=https://cdn.jsdelivr.net/gh/byajian/siri-llm-shadowrocket@shadowrocket.6/dist/SiriLLM.request.js
+SiriLLM.account = type=http-response, pattern=^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me\/?(?:\?.*)?$, requires-body=1, max-size=65536, timeout=30, engine=webview, script-path=https://cdn.jsdelivr.net/gh/byajian/siri-llm-shadowrocket@shadowrocket.6/dist/SiriLLM.account.js
+SiriLLM.image = type=http-request, pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$, binary-body-mode=1, timeout=30, engine=webview, script-path=https://cdn.jsdelivr.net/gh/byajian/siri-llm-shadowrocket@shadowrocket.6/dist/SiriLLM.image.js
+SiriLLM.web = type=http-request, pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$, requires-body=1, max-size=262144, timeout=70, engine=webview, script-path=https://cdn.jsdelivr.net/gh/byajian/siri-llm-shadowrocket@shadowrocket.6/dist/SiriLLM.web.js
+
+[MITM]
+hostname = %APPEND% prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com
