@@ -1,0 +1,13 @@
+#!name = Siri 大模型（Nextin 面板测试）
+#!desc = 只验证千问反馈页能否跳转到 Siri LLM 设置面板。不包含文字对话、账号名或画图接管。
+#!author = baby
+#!category = AI
+#!date = 2026-12-16
+#!icon = https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/icons/siri-llm.png
+#!version = 1.6.2-nextin.1
+
+[Script]
+SiriLLM.web = type=http-request, pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$, requires-body=true, max-size=262144, timeout=70, script-path=https://raw.githubusercontent.com/byajian/siri-llm-shadowrocket/v1.6.2-shadowrocket.5/dist/SiriLLM.web.js, argument=EnableChat="1"&EnableCompose="0"&EnableVision="0"&EnableAccount="0"&ImageProvider=""&LogLevel="WARN"
+
+[MITM]
+hostname = oauth2-open.qianwen.com
