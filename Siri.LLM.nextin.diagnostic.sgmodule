@@ -1,0 +1,12 @@
+#!name = Siri 大模型（Nextin 面板诊断）
+#!desc = 临时放宽千问账号主机的匹配范围，仅用于定位反馈与申诉页面未跳转的问题。不包含对话、账号名或画图接管。
+#!author = baby
+#!category = AI
+#!date = 2026-12-16
+#!version = 1.6.2-nextin.debug.1
+
+[Script]
+SiriLLM.web = type=http-request, pattern=^https?:\/\/oauth2-open\.qianwen\.com\/.*$, requires-body=true, max-size=262144, timeout=70, script-path=https://cdn.jsdelivr.net/gh/byajian/siri-llm-shadowrocket@nextin.3/dist/SiriLLM.web.js, argument=Nextin="1"&DirectImage="1"&EnableChat="1"&EnableCompose="0"&EnableVision="0"&EnableAccount="0"&ImageProvider=""&LogLevel="WARN"
+
+[MITM]
+hostname = oauth2-open.qianwen.com
