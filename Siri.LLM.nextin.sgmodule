@@ -1,0 +1,16 @@
+#!name = Siri 大模型（Nextin）
+#!desc = Nextin 实验版：Siri 文字对话、连续追问、Web 设置面板、账号名和画图。\n支持 Grok / Claude / ChatGPT / Gemini / DeepSeek 和 OpenAI 兼容中转，可添加自定义服务商。\n默认只开启 Siri 对话；明确画图指令会直接调用绘图接口。
+#!author = baby
+#!category = AI
+#!date = 2026-12-16
+#!icon = https://raw.githubusercontent.com/githubdulong/Script/master/BabyBackup/icons/siri-llm.png
+#!version = 1.6.2-nextin.2
+
+[Script]
+SiriLLM.request = type=http-request, pattern=^https:\/\/prod-yabuli\.qianwen\.com\/v1\/sessions\/(?:[\w-]+\/)?responses(?:\?.*)?$, requires-body=true, max-size=4194304, timeout=120, script-path=https://raw.githubusercontent.com/byajian/siri-llm-shadowrocket/nextin.2/dist/SiriLLM.request.js, argument=Nextin="1"&DirectImage="1"&EnableChat="1"&EnableCompose="0"&EnableVision="0"&EnableAccount="0"&ImageProvider=""&LogLevel="WARN"
+SiriLLM.account = type=http-response, pattern=^https:\/\/oauth2-open\.qianwen\.com\/gateway\/oauth2\/me\/?(?:\?.*)?$, requires-body=true, max-size=65536, timeout=30, script-path=https://raw.githubusercontent.com/byajian/siri-llm-shadowrocket/nextin.2/dist/SiriLLM.account.js, argument=Nextin="1"&DirectImage="1"&EnableChat="1"&EnableCompose="0"&EnableVision="0"&EnableAccount="0"&ImageProvider=""&LogLevel="WARN"
+SiriLLM.image = type=http-request, pattern=^https:\/\/yabuli-sh-prod\.oss-cn-shanghai\.aliyuncs\.com\/yabuli\/image-generation\/prod\/final\/siri-llm\/[0-9a-f]+\.(?:png|jpg|webp)(?:\?.*)?$, binary-body-mode=true, timeout=30, script-path=https://raw.githubusercontent.com/byajian/siri-llm-shadowrocket/nextin.2/dist/SiriLLM.image.js, argument=Nextin="1"&LogLevel="WARN"
+SiriLLM.web = type=http-request, pattern=^https:\/\/oauth2-open\.qianwen\.com(?:\/gateway\/oauth\/banned(?:\?.*)?|\/siri-llm\/.*)$, requires-body=true, max-size=262144, timeout=70, script-path=https://raw.githubusercontent.com/byajian/siri-llm-shadowrocket/nextin.2/dist/SiriLLM.web.js, argument=Nextin="1"&DirectImage="1"&EnableChat="1"&EnableCompose="0"&EnableVision="0"&EnableAccount="0"&ImageProvider=""&LogLevel="WARN"
+
+[MITM]
+hostname = prod-yabuli.qianwen.com, oauth2-open.qianwen.com, yabuli-sh-prod.oss-cn-shanghai.aliyuncs.com

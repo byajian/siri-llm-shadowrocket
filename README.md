@@ -14,6 +14,16 @@ https://raw.githubusercontent.com/byajian/siri-llm-shadowrocket/v1.6.2-shadowroc
 
 启用“Siri 大模型（小火箭）”，然后重新“使用配置 / 编译配置”。首页“全局路由”选择“配置”。
 
+## Nextin 完整模块
+
+Nextin 用户请改用专用版本，不要直接导入小火箭版本：
+
+```text
+https://raw.githubusercontent.com/byajian/siri-llm-shadowrocket/nextin.2/Siri.LLM.nextin.sgmodule
+```
+
+Nextin 需要处于“规则模式”，安装并完全信任 Nextin CA，然后导入模块并检查四个脚本是否全部出现。专用版本使用 Nextin 支持的参数写法，并用 `Nextin="1"` 和 `DirectImage="1"` 处理平台默认值与直接画图。
+
 ## HTTPS 解密
 
 当前配置必须开启 HTTPS 解密，并已安装、完全信任自己在小火箭生成的 CA 证书。模块只追加以下两个 MITM 域名：
